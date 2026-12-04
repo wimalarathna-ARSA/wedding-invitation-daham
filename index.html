@@ -3227,7 +3227,8 @@
             applyGuestName(savedName);
             openPersonalizedCardPrint(savedName);
           } else {
-            openModal();
+            showToast("Preparing card...");
+            openPersonalizedCardPrint("");
           }
         });
       }
