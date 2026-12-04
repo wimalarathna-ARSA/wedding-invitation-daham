@@ -1809,17 +1809,17 @@
     }
     .share-btn:active { transform: scale(0.985); }
     .share-btn-wa {
-      background: #25d366;
+      background: var(--gold);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+      box-shadow: 0 6px 16px rgba(184, 139, 74, 0.3);
     }
-    .share-btn-wa:hover { background: #1fb354; }
+    .share-btn-wa:hover { background: #c1a46d; }
     .share-btn-download {
-      background: var(--primary);
+      background: var(--gold);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(107, 20, 32, 0.3);
+      box-shadow: 0 6px 16px rgba(184, 139, 74, 0.3);
     }
-    .share-btn-download:hover { background: var(--primary-dark); }
+    .share-btn-download:hover { background: #c1a46d; }
 
     /* Share button on invitation hero */
     .hero-share-wrap {
@@ -1846,6 +1846,35 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Guest Download Button */
+    .hero-download-wrap {
+      text-align: center;
+      margin: 14px 0 26px;
+    }
+    .hero-download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      font-family: 'Libre Baskerville', serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      box-shadow: 0 6px 16px rgba(184, 139, 74, 0.3);
+    }
+    .hero-download-btn:hover {
+      background: #c1a46d;
+      color: #fff;
+      border-color: #c1a46d;
       transform: translateY(-1px);
     }
 
@@ -2051,6 +2080,13 @@
         <span class="hero-date-pill">23 JANUARY 2027 • NUWARA ELIYA</span>
       </div>
     </section>
+
+    <!-- GUEST DOWNLOAD BUTTON -->
+    <div class="hero-download-wrap">
+      <button type="button" class="hero-download-btn" id="heroDownloadBtn" title="Download Personalized Card">
+        Download Personalized Card
+      </button>
+    </div>
 
     <!-- SECTION 2: HOMECOMING INFO (Two-Column Parents + Couple + Big Date) -->
     <section class="cd-section reveal" id="info">
@@ -2492,10 +2528,10 @@
         </div>
         <div class="share-modal-actions">
           <button type="button" class="share-btn share-btn-wa" id="shareWaBtn" aria-label="Share on WhatsApp">
-            <span style="font-size:1.25rem;">💬</span> Share on WhatsApp
+            Share on WhatsApp
           </button>
           <button type="button" class="share-btn share-btn-download" id="shareDownloadBtn" aria-label="Download personalized card">
-            <span style="font-size:1.25rem;">⬇️</span> Download Personalized Card
+            Download Personalized Card
           </button>
         </div>
       </div>
@@ -3179,6 +3215,9 @@
       if (shareBtn) shareBtn.addEventListener("click", openModal);
       if (closeBtn) closeBtn.addEventListener("click", closeModal);
       if (shareBackdrop) shareBackdrop.addEventListener("click", closeModal);
+      if (document.getElementById("heroDownloadBtn")) {
+        document.getElementById("heroDownloadBtn").addEventListener("click", openModal);
+      }
 
       // Auto-open name input when the shared link is opened (unless a guest name is already in the URL)
       const hasGuestParam = params.get("g") || params.get("guest") || params.get("to");
@@ -3490,7 +3529,7 @@
     <h1>Mithila<span class="amp" style="margin: 0 14px;">&amp;</span>Dewmini</h1>
     <div class="divider"><span></span><em>❦</em><span></span></div>
     <div class="date">January 23, 2027</div>
-    <div class="subtitle">The Homecoming Celebration of Mithila &amp; Dewmini</div>
+    <div class="subtitle">The Homecoming Celebration of</div>
     <div class="couple">
       <span class="first-name">Mithila Rathnayake</span>
       <span class="amp">&amp;</span>
@@ -3504,7 +3543,7 @@
       <div class="right"><span>JANUARY</span><span>2027</span></div>
     </div>
     <div class="footer-note">We look forward to celebrating with you!<br />23 . 01 . 2027 • Nuwara Eliya</div>
-    <button class="download-btn" onclick="window.print()">⬇️ Download as PDF</button>
+    <button class="download-btn" onclick="window.print()">Save Your Invitation</button>
   </div>
 </body>
 </html>`;
