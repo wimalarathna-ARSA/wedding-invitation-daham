@@ -1849,33 +1849,38 @@
       transform: translateY(-1px);
     }
 
-    /* Guest Download Button */
+    /* Guest Download Button (always visible) */
     .hero-download-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
       text-align: center;
-      margin: 14px 0 26px;
     }
     .hero-download-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 10px 28px;
+      padding: 12px 30px;
       border-radius: 999px;
       background: var(--gold);
       color: #fff;
-      border: 1.5px solid var(--gold);
+      border: 2px solid var(--gold);
       font-family: 'Libre Baskerville', serif;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-      box-shadow: 0 6px 16px rgba(184, 139, 74, 0.3);
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(184, 139, 74, 0.4);
     }
     .hero-download-btn:hover {
       background: #c1a46d;
       color: #fff;
       border-color: #c1a46d;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(184, 139, 74, 0.5);
     }
 
     /* Print view for personalized card download */
@@ -2080,13 +2085,6 @@
         <span class="hero-date-pill">23 JANUARY 2027 • NUWARA ELIYA</span>
       </div>
     </section>
-
-    <!-- GUEST DOWNLOAD BUTTON -->
-    <div class="hero-download-wrap">
-      <button type="button" class="hero-download-btn" id="heroDownloadBtn" title="Download Personalized Card">
-        Download Personalized Card
-      </button>
-    </div>
 
     <!-- SECTION 2: HOMECOMING INFO (Two-Column Parents + Couple + Big Date) -->
     <section class="cd-section reveal" id="info">
@@ -2531,10 +2529,17 @@
             Share on WhatsApp
           </button>
           <button type="button" class="share-btn share-btn-download" id="shareDownloadBtn" aria-label="Download personalized card">
-            Download Personalized Card
+            Download Invitation Card
           </button>
         </div>
       </div>
+    </div>
+
+    <!-- GUEST DOWNLOAD BUTTON (BOTTOM) -->
+    <div class="hero-download-wrap">
+      <button type="button" class="hero-download-btn" id="heroDownloadBtn" title="Download Invitation Card">
+        Download Invitation Card
+      </button>
     </div>
 
     <footer class="footer">
@@ -3155,7 +3160,7 @@
       setTimeout(() => toast.classList.remove("show"), 2500);
     }
 
-    // 11. Share Invitation - Guest Name Input + WhatsApp + Download Personalized Card
+    // 11. Share Invitation - Guest Name Input + WhatsApp + Download Invitation Card
     (function initShareFeature() {
       const shareModal = document.getElementById("shareModal");
       const shareBackdrop = document.getElementById("shareModalBackdrop");
@@ -3216,7 +3221,15 @@
       if (closeBtn) closeBtn.addEventListener("click", closeModal);
       if (shareBackdrop) shareBackdrop.addEventListener("click", closeModal);
       if (document.getElementById("heroDownloadBtn")) {
-        document.getElementById("heroDownloadBtn").addEventListener("click", openModal);
+        document.getElementById("heroDownloadBtn").addEventListener("click", function() {
+          const savedName = sessionStorage.getItem("md_guest_name");
+          if (savedName) {
+            applyGuestName(savedName);
+            openPersonalizedCardPrint(savedName);
+          } else {
+            openModal();
+          }
+        });
       }
 
       // Auto-open name input when the shared link is opened (unless a guest name is already in the URL)
@@ -3543,7 +3556,6 @@
       <div class="right"><span>JANUARY</span><span>2027</span></div>
     </div>
     <div class="footer-note">We look forward to celebrating with you!<br />23 . 01 . 2027 • Nuwara Eliya</div>
-    <button class="download-btn" onclick="window.print()">Save Your Invitation</button>
   </div>
 </body>
 </html>`;
