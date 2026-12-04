@@ -3384,12 +3384,30 @@
     font-family:'Viaoda Libre','EB Garamond',serif;
     color: #6b1420;
     font-size: 2.4rem;
-    line-height: 1.25;
+    line-height: 1;
     margin-bottom: 10px;
     position: relative;
     z-index: 2;
+    text-align: center;
   }
-  .script-amp { font-family:'Beau Rivage',cursive; color:#6b1420; font-size: 3rem; line-height: 0.9; }
+  .couple .first-name,
+  .couple .second-name {
+    display: block;
+    font-size: 2.6rem;
+    font-style: italic;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+  }
+  .couple .amp {
+    display: block;
+    font-family:'Beau Rivage',cursive;
+    color: #b88b4a;
+    font-size: 3rem;
+    line-height: 0.85;
+    margin: 0;
+    padding: 0;
+  }
   .venue { font-family:'Libre Baskerville','EB Garamond',serif; color:#b88b4a; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom: 6px; position: relative; z-index: 2; }
   .when { font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; color:#6b1420; margin-top: 4px; position: relative; z-index: 2; }
   .bigdate {
@@ -3449,8 +3467,9 @@
     .divider { margin: 20px auto 0; width: 180px; }
     .date { font-size: 1rem !important; margin-bottom: 12px; }
     .subtitle { font-size: 0.9rem !important; margin-bottom: 20px; }
-    .couple { font-size: 2rem !important; margin-bottom: 8px; }
-    .script-amp { font-size: 2.5rem !important; }
+    .couple { font-size: 2rem !important; margin-bottom: 8px; line-height: 1; }
+    .couple .amp { font-size: 2.5rem !important; line-height: 0.85; }
+    .couple .first-name, .couple .second-name { margin: 0 !important; line-height: 1 !important; }
     .venue { font-size: 0.95rem !important; margin-bottom: 5px; }
     .when { font-size: 0.78rem !important; margin-top: 3px; }
     .bigdate { gap: 14px; padding: 16px 0 20px 0; }
@@ -3472,7 +3491,11 @@
     <div class="divider"><span></span><em>❦</em><span></span></div>
     <div class="date">January 23, 2027</div>
     <div class="subtitle">The Homecoming Celebration of Mithila &amp; Dewmini</div>
-    <div class="couple">Mithila Rathnayake<span class="script-amp">&amp;</span>Dewmini Wimalawardhana</div>
+    <div class="couple">
+      <span class="first-name">Mithila Rathnayake</span>
+      <span class="amp">&amp;</span>
+      <span class="second-name">Dewmini Wimalawardhana</span>
+    </div>
     <div class="venue">Araliya Red • Victoria Ballroom (7th Floor), Nuwara Eliya</div>
     <div class="when">Saturday • 10:00 A.M.</div>
     <div class="bigdate">
