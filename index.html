@@ -290,6 +290,31 @@
       display: inline-block;
     }
 
+    /* Elegant guest name display - gold italic serif */
+    .guest-name-elegant {
+      font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', 'Libre Baskerville', cursive;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15);
+    }
+    #envGuestPill.guest-name-elegant {
+      background: transparent;
+      border: none;
+      padding: 2px 8px;
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+    #heroGuestBanner.guest-name-elegant {
+      background: transparent;
+      box-shadow: none;
+      padding: 0;
+      color: var(--gold);
+      font-size: 1.15rem;
+      white-space: normal;
+    }
+
     .env-names {
       font-family: 'Viaoda Libre', 'EB Garamond', serif;
       color: var(--primary);
@@ -3090,9 +3115,9 @@
         const clean = fullName.trim();
         if (!clean) return;
         envPill.textContent = clean;
-        envPill.classList.add("visible");
+        envPill.classList.add("visible", "guest-name-elegant");
         heroBanner.textContent = clean;
-        heroBanner.classList.add("visible");
+        heroBanner.classList.add("visible", "guest-name-elegant");
         if (rsvpNameInput) rsvpNameInput.value = clean;
         if (previewFullName) previewFullName.textContent = clean;
         if (previewWrap) previewWrap.style.display = "block";
@@ -3217,10 +3242,13 @@
   .guest-name {
     display: inline-block;
     margin-bottom: 12px;
-    font-family: 'Viaoda Libre','EB Garamond',serif;
-    color: #6b1420;
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', cursive;
+    font-style: italic;
+    font-weight: 400;
+    color: #b88b4a;
+    font-size: 1.7rem;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15);
   }
   .divider { display:flex; align-items:center; justify-content:center; gap:10px; margin: 10px auto 16px; width: 170px; }
   .divider span { flex:1; height:1px; background: linear-gradient(90deg, transparent, #b88b4a, transparent); }
