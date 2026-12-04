@@ -291,7 +291,9 @@
     }
 
     /* Elegant guest name display - gold italic serif */
-    .guest-name-elegant {
+    .guest-name-elegant,
+    .hero-guest-banner.guest-name-elegant,
+    .env-guest-pill.guest-name-elegant {
       font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', 'Libre Baskerville', cursive !important;
       font-style: italic !important;
       font-weight: 400 !important;
@@ -299,22 +301,34 @@
       letter-spacing: 0.02em !important;
       text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15) !important;
     }
-    #envGuestPill.guest-name-elegant {
+    #envGuestPill.guest-name-elegant,
+    .env-guest-pill.guest-name-elegant {
       background: transparent !important;
       border: none !important;
       padding: 2px 8px !important;
-      color: var(--gold) !important;
-      font-size: 1.1rem !important;
       border-radius: 0 !important;
     }
-    #heroGuestBanner.guest-name-elegant {
+    #heroGuestBanner.guest-name-elegant,
+    .hero-guest-banner.guest-name-elegant {
       background: transparent !important;
       box-shadow: none !important;
       padding: 0 !important;
-      color: var(--gold) !important;
-      font-size: 1.15rem !important;
       white-space: normal !important;
       border-radius: 0 !important;
+    }
+    .hero-guest-subtitle {
+      font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', 'Libre Baskerville', cursive !important;
+      font-style: italic !important;
+      font-weight: 400 !important;
+      color: var(--gold) !important;
+      font-size: 1rem !important;
+      letter-spacing: 0.03em !important;
+      margin-top: 6px !important;
+      text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15) !important;
+      display: none !important;
+    }
+    .hero-guest-subtitle.visible {
+      display: block !important;
     }
 
     .env-names {
@@ -1982,6 +1996,7 @@
       <p class="save-the-date">SAVE THE DATE</p>
       <p class="hero-subtitle-tag">The Homecoming Celebration of Mithila &amp; Dewmini</p>
       <div class="hero-guest-banner" id="heroGuestBanner"></div>
+      <div class="hero-guest-subtitle" id="heroGuestSubtitle">Request the honour of your presence at the celebration of their marriage</div>
 
       <!-- Left Tilted Couple Portrait Frame -->
       <div class="tilted-frame left" data-lightbox-trigger>
@@ -2710,10 +2725,12 @@
       const cleanName = rawGuest.trim();
       const envPill = document.getElementById("envGuestPill");
       const heroBanner = document.getElementById("heroGuestBanner");
+      const heroSubtitle = document.getElementById("heroGuestSubtitle");
       envPill.textContent = cleanName;
-      envPill.classList.add("visible");
+      envPill.classList.add("visible", "guest-name-elegant");
       heroBanner.textContent = cleanName;
-      heroBanner.classList.add("visible");
+      heroBanner.classList.add("visible", "guest-name-elegant");
+      if (heroSubtitle) heroSubtitle.classList.add("visible");
       document.getElementById("guestName").value = cleanName;
     }
 
@@ -3120,6 +3137,8 @@
         envPill.classList.add("visible", "guest-name-elegant");
         heroBanner.textContent = clean;
         heroBanner.classList.add("visible", "guest-name-elegant");
+        const heroSubtitle = document.getElementById("heroGuestSubtitle");
+        if (heroSubtitle) heroSubtitle.classList.add("visible");
         if (rsvpNameInput) rsvpNameInput.value = clean;
         if (previewFullName) previewFullName.textContent = clean;
         if (previewWrap) previewWrap.style.display = "block";
@@ -3254,6 +3273,16 @@
     letter-spacing: 0.02em;
     text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15);
   }
+  .guest-subtitle {
+    font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', cursive;
+    font-style: italic;
+    font-weight: 400;
+    color: #b88b4a;
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+    margin-top: 8px;
+    text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15);
+  }
   .divider { display:flex; align-items:center; justify-content:center; gap:10px; margin: 10px auto 16px; width: 170px; }
   .divider span { flex:1; height:1px; background: linear-gradient(90deg, transparent, #b88b4a, transparent); }
   .divider em { color:#b88b4a; font-style:normal; font-size: 0.9rem; opacity: 0.8; }
@@ -3312,6 +3341,7 @@
 <body>
   <div id="printCard" class="card">
     <div class="guest-name">${safeName}</div>
+    <div class="guest-subtitle">Request the honour of your presence at the celebration of their marriage</div>
     <div class="save-date">SAVE THE DATE</div>
     <h1>Mithila<span class="amp">&amp;</span>Dewmini</h1>
     <div class="divider"><span></span><em>❦</em><span></span></div>
