@@ -3345,8 +3345,54 @@
     color: #7a5c5f;
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 260px;
+    margin: 22px auto 0;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: 2px solid #b88b4a;
+    background: #fff;
+    color: #b88b4a;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+  .download-btn:hover {
+    background: #b88b4a;
+    color: #fff;
+  }
   @media print {
     body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; }
+    .download-btn { display: none !important; }
+  }
+  @media (max-width: 480px) {
+    body { padding: 12px; }
+    .card { padding: 24px 16px; border-radius: 12px; }
+    .guest-name { font-size: 1.6rem !important; margin-bottom: 6px; }
+    .guest-subtitle { font-size: 0.95rem !important; margin-bottom: 16px; }
+    .save-date { font-size: 0.85rem !important; margin-bottom: 5px; }
+    h1 { font-size: 1.7rem !important; margin-bottom: 6px; }
+    .divider { margin: 8px auto 12px; width: 150px; }
+    .date { font-size: 0.95rem !important; margin-bottom: 8px; }
+    .subtitle { font-size: 0.8rem !important; margin-bottom: 16px; }
+    .couple { font-size: 1.7rem !important; margin-bottom: 5px; }
+    .script-amp { font-size: 2.2rem !important; }
+    .venue { font-size: 0.85rem !important; margin-bottom: 3px; }
+    .when { font-size: 0.72rem !important; margin-top: 3px; }
+    .bigdate { gap: 10px; padding: 8px 0; }
+    .bigdate .num { font-size: 2.8rem !important; }
+    .bigdate .sep { height: 40px; }
+    .bigdate .right { font-size: 0.9rem !important; line-height: 1.25; }
+    .footer-note { font-size: 0.72rem !important; margin-top: 18px; }
+    .download-btn { width: 100%; padding: 12px 20px; font-size: 0.85rem; margin-top: 18px; }
   }
 </style>
 </head>
@@ -3368,10 +3414,8 @@
       <div class="right"><span>JANUARY</span><span>2027</span></div>
     </div>
     <div class="footer-note">We look forward to celebrating with you!<br />23 . 01 . 2027 • Nuwara Eliya</div>
+    <button class="download-btn" onclick="window.print()">⬇️ Download as PDF</button>
   </div>
-  <scr' + 'ipt>
-    window.onload = function() { window.print(); };
-  </sc' + 'ript>
 </body>
 </html>`;
         win.document.write(html);
