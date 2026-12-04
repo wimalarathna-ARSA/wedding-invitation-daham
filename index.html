@@ -292,27 +292,29 @@
 
     /* Elegant guest name display - gold italic serif */
     .guest-name-elegant {
-      font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', 'Libre Baskerville', cursive;
-      font-style: italic;
-      font-weight: 400;
-      color: var(--gold);
-      letter-spacing: 0.02em;
-      text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15);
+      font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', 'Libre Baskerville', cursive !important;
+      font-style: italic !important;
+      font-weight: 400 !important;
+      color: var(--gold) !important;
+      letter-spacing: 0.02em !important;
+      text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15) !important;
     }
     #envGuestPill.guest-name-elegant {
-      background: transparent;
-      border: none;
-      padding: 2px 8px;
-      color: var(--gold);
-      font-size: 1.1rem;
+      background: transparent !important;
+      border: none !important;
+      padding: 2px 8px !important;
+      color: var(--gold) !important;
+      font-size: 1.1rem !important;
+      border-radius: 0 !important;
     }
     #heroGuestBanner.guest-name-elegant {
-      background: transparent;
-      box-shadow: none;
-      padding: 0;
-      color: var(--gold);
-      font-size: 1.15rem;
-      white-space: normal;
+      background: transparent !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      color: var(--gold) !important;
+      font-size: 1.15rem !important;
+      white-space: normal !important;
+      border-radius: 0 !important;
     }
 
     .env-names {
@@ -3161,11 +3163,13 @@
           const full = getFullName();
           if (previewFullName) previewFullName.textContent = full || "Mr. Guest";
           if (previewWrap) previewWrap.style.display = full ? "block" : "none";
+          if (full) applyGuestName(full);
         });
         el.addEventListener("change", () => {
           const full = getFullName();
           if (previewFullName) previewFullName.textContent = full || "Mr. Guest";
           if (previewWrap) previewWrap.style.display = full ? "block" : "none";
+          if (full) applyGuestName(full);
         });
       });
 
