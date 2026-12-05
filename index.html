@@ -84,7 +84,6 @@
       overflow: hidden;
     }
 
-    /* ============ AMBIENT FALLING FLOWERS (ChungDoi style) ============ */
     @keyframes ambient-fall {
       0% {
         transform: translateY(-40px) translateX(0) rotate(0deg);
@@ -109,16 +108,18 @@
       }
     }
 
-    @keyframes seal-pulse {
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 45;
+    }
 
-      0%,
-      100% {
-        box-shadow: 0 4px 20px rgba(107, 20, 32, 0.52), 0 0 0 0 rgba(184, 139, 74, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.35);
-      }
-
-      50% {
-        box-shadow: 0 4px 20px rgba(107, 20, 32, 0.52), 0 0 0 14px rgba(184, 139, 74, 0), inset 0 2px 4px rgba(255, 255, 255, 0.35);
-      }
+    .ambient-flower {
+      position: absolute;
+      top: -32px;
+      will-change: transform;
     }
 
     @keyframes shine {
@@ -142,20 +143,6 @@
       }
     }
 
-    .ambient-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 45;
-    }
-
-    .ambient-flower {
-      position: absolute;
-      top: -32px;
-      will-change: transform;
-    }
-
     /* ============ ENVELOPE OVERLAY (Marble-Light-Green layout in Maroon & Gold) ============ */
     .envelope-overlay {
       position: fixed;
@@ -164,12 +151,22 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
       background: linear-gradient(135deg, #8e2736 0%, #6b1420 50%, #440911 100%);
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
         visibility 0.8s;
       overflow: hidden;
+    }
+
+    .envelope-overlay::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: url("out_bg.png") center / 300px 100px repeat;
+      opacity: 0.25;
+      pointer-events: none;
     }
 
     .envelope-overlay.opened {
@@ -184,31 +181,6 @@
       z-index: 10;
       width: 100%;
       max-width: 520px;
-    }
-
-    /* Heart Wax Seal at top flap tip */
-    .wax-seal-badge {
-      position: absolute;
-      left: 50%;
-      top: 52px;
-      width: 58px;
-      height: 58px;
-      transform: translate(-50%, -50%);
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #8a1f2e, #4a0c15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 30;
-      animation: seal-pulse 2s ease-in-out infinite;
-      border: 2px solid rgba(231, 209, 167, 0.55);
-      cursor: pointer;
-    }
-
-    .wax-seal-badge svg {
-      width: 26px;
-      height: 26px;
-      fill: #ffffff;
     }
 
     .envelope-card {
@@ -229,44 +201,15 @@
       text-align: center;
     }
 
-    /* Realistic marble veining SVG background */
-    .marble-veins {
+    .envelope-card-frame {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      top: -7%;
+      left: -7%;
+      width: 114%;
+      height: 114%;
+      object-fit: fill;
       pointer-events: none;
-      opacity: 0.32;
-    }
-
-    /* Triangular envelope flap crease */
-    .envelope-flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 76px;
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    .env-corner-deco {
-      position: absolute;
-      pointer-events: none;
-      z-index: 4;
-      opacity: 0.85;
-    }
-
-    .env-corner-tl {
-      top: -22px;
-      left: -26px;
-      width: 150px;
-    }
-
-    .env-corner-br {
-      bottom: -18px;
-      right: -24px;
-      width: 150px;
+      z-index: 1;
     }
 
     .env-content {
@@ -300,7 +243,7 @@
       color: var(--gold) !important;
       letter-spacing: 0.02em !important;
       text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15) !important;
-      font-size: 1.2rem !important;
+      font-size: 1.5rem !important;
     }
     #envGuestPill.guest-name-elegant,
     .env-guest-pill.guest-name-elegant {
@@ -328,8 +271,8 @@
       font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', 'Libre Baskerville', cursive !important;
       font-style: italic !important;
       font-weight: 400 !important;
-      color: var(--gold) !important;
-      font-size: 0.75rem !important;
+      color: var(--gold-text) !important;
+      font-size: 0.95rem !important;
       letter-spacing: 0.02em !important;
       text-shadow: 0 1px 2px rgba(107, 20, 32, 0.15) !important;
       display: none !important;
@@ -478,16 +421,30 @@
 
     /* ============ MAIN MARBLE CANVAS CONTAINER (ChungDoi proportions) ============ */
     .page-shell {
+      --primary: #8B0000;
+      --primary-dark: #4A1010;
+      --primary-soft: rgba(165, 42, 42, 0.08);
+      --gold: #D4AF37;
+      --gold-text: #8A6816;
+      --gold-frame: #D4AF37;
+      --gold-light: #D4AF37;
+      --marble-base: #FFF4E0;
+      --marble-tint: #FFF4E0;
+      --text-main: #4A1010;
+      --text-muted: #A52A2A;
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --border-maroon: rgba(139, 0, 0, 0.22);
       width: 100%;
       max-width: 480px;
       background-color: var(--marble-base);
+      color: var(--text-main);
       position: relative;
       overflow-x: hidden;
-      border-left: 1.5px solid rgba(184, 139, 74, 0.35);
-      border-right: 1.5px solid rgba(184, 139, 74, 0.35);
+      border-left: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-right: 1.5px solid rgba(212, 175, 55, 0.35);
       box-shadow:
-        0 24px 70px rgba(74, 12, 21, 0.22),
-        0 0 0 6px rgba(251, 247, 242, 0.35);
+        0 24px 70px rgba(74, 16, 16, 0.22),
+        0 0 0 6px rgba(255, 244, 224, 0.35);
       padding-bottom: 70px;
     }
 
@@ -496,15 +453,42 @@
       inset: 0;
       z-index: 0;
       pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       background-color: var(--marble-base);
+    }
+
+    .page-shell .hero-guest-banner.guest-name-elegant {
+      color: var(--gold-text) !important;
+    }
+
+    .card-bg-segment {
+      display: block;
+      flex: 0 0 auto;
+      width: 100%;
+      height: auto;
+      opacity: 0.22;
+    }
+
+    .card-bg-middle {
+      flex: 1 1 auto;
+      min-height: 0;
       background-image:
-        radial-gradient(ellipse at 15% 8%, rgba(184, 139, 74, 0.16) 0%, transparent 42%),
-        radial-gradient(ellipse at 85% 22%, rgba(107, 20, 32, 0.08) 0%, transparent 40%),
-        radial-gradient(ellipse at 12% 45%, rgba(184, 139, 74, 0.12) 0%, transparent 45%),
-        radial-gradient(ellipse at 88% 62%, rgba(107, 20, 32, 0.08) 0%, transparent 42%),
-        radial-gradient(ellipse at 25% 88%, rgba(184, 139, 74, 0.15) 0%, transparent 46%),
-        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
-        linear-gradient(180deg, #fcf9f5 0%, #f4eae0 35%, #faf5ee 68%, #f3e8dc 100%);
+        linear-gradient(rgba(255, 244, 224, 0.78), rgba(255, 244, 224, 0.78)),
+        url("card_bg_2.jpg");
+      background-position: top center, top center;
+      background-size: 100% 100%, 100% auto;
+      background-repeat: no-repeat, repeat-y;
+    }
+
+    .marble-bg-layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: rgba(255, 244, 224, 0.14);
+      pointer-events: none;
     }
 
     .marble-bg-svg {
@@ -512,8 +496,50 @@
       inset: 0;
       width: 100%;
       height: 100%;
+      z-index: 2;
       opacity: 0.38;
       pointer-events: none;
+    }
+
+    .page-shell svg[stroke="#b88b4a"],
+    .page-shell svg [stroke="#b88b4a"],
+    .page-shell svg[stroke="#e7d1a7"],
+    .page-shell svg [stroke="#e7d1a7"] {
+      stroke: var(--gold);
+    }
+
+    .page-shell svg[fill="#b88b4a"],
+    .page-shell svg [fill="#b88b4a"],
+    .page-shell svg[fill="#e7d1a7"],
+    .page-shell svg [fill="#e7d1a7"] {
+      fill: var(--gold);
+    }
+
+    .page-shell svg[stroke="#6b1420"],
+    .page-shell svg [stroke="#6b1420"] {
+      stroke: var(--primary);
+    }
+
+    .page-shell svg[fill="#6b1420"],
+    .page-shell svg [fill="#6b1420"] {
+      fill: var(--primary);
+    }
+
+    .page-shell svg[fill="#fbf7f2"],
+    .page-shell svg [fill="#fbf7f2"],
+    .page-shell svg[fill="#ffffff"],
+    .page-shell svg [fill="#ffffff"],
+    .page-shell svg[fill="#efe2d2"],
+    .page-shell svg [fill="#efe2d2"],
+    .page-shell svg[fill="#ebd6bf"],
+    .page-shell svg [fill="#ebd6bf"],
+    .page-shell svg[fill="#f3e7d9"],
+    .page-shell svg [fill="#f3e7d9"],
+    .page-shell svg[fill="#ebd8c3"],
+    .page-shell svg [fill="#ebd8c3"],
+    .page-shell svg[fill="#f2e4d3"],
+    .page-shell svg [fill="#f2e4d3"] {
+      fill: var(--marble-base);
     }
 
     .section-ornament {
@@ -531,13 +557,6 @@
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
-    .section-deco-edge {
-      position: absolute;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0.72;
-    }
-
     /* ============ SECTION 1: HERO "SAVE THE DATE" WITH TILTED FRAMES ============ */
     .hero-poster {
       position: relative;
@@ -545,12 +564,6 @@
       aspect-ratio: 441 / 665;
       overflow: hidden;
       z-index: 1;
-    }
-
-    .hero-deco {
-      position: absolute;
-      pointer-events: none;
-      z-index: 2;
     }
 
     .save-the-date {
@@ -565,7 +578,7 @@
       font-size: 1rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--primary);
       font-weight: 700;
     }
 
@@ -604,15 +617,15 @@
       display: inline-block;
     }
 
-    /* Signature Tilted Gold-Bordered Photo Frames */
+    /* Signature tilted ruby-bordered photo frames */
     .tilted-frame {
       position: absolute;
       z-index: 10;
       width: 33%;
       aspect-ratio: 134 / 198;
-      border: 4px solid var(--gold-frame);
-      background: linear-gradient(155deg, #fffdfb 0%, #efe4d7 100%);
-      box-shadow: 0 14px 30px rgba(74, 12, 21, 0.2);
+      border: 4px solid var(--primary);
+      background: linear-gradient(155deg, var(--marble-base) 0%, var(--marble-tint) 100%);
+      box-shadow: 0 14px 30px rgba(74, 16, 16, 0.2);
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.35s ease;
@@ -694,7 +707,7 @@
     .hero-role {
       font-family: 'Libre Baskerville', serif;
       font-size: 0.78rem;
-      color: var(--gold);
+      color: var(--gold-text);
       letter-spacing: 0.08em;
     }
 
@@ -788,7 +801,7 @@
     .parent-prefix {
       font-family: 'Libre Baskerville', serif;
       font-size: 0.78rem;
-      color: var(--gold);
+      color: var(--gold-text);
       margin-bottom: 4px;
     }
 
@@ -816,7 +829,7 @@
     .announce-text {
       font-family: 'Libre Baskerville', serif;
       font-size: 0.92rem;
-      color: var(--gold);
+      color: var(--gold-text);
       letter-spacing: 0.04em;
       line-height: 1.65;
       max-width: 370px;
@@ -865,7 +878,7 @@
 
     .date-place-title {
       font-size: 0.95rem;
-      color: var(--gold);
+      color: var(--gold-text);
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
@@ -940,9 +953,9 @@
       aspect-ratio: 2 / 3;
       border-radius: 16px;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 18px 36px rgba(74, 12, 21, 0.24);
-      background: linear-gradient(155deg, #f7ede3 0%, #e7d5c3 100%);
+      border: 2px solid rgba(255, 244, 224, 0.85);
+      box-shadow: 0 18px 36px rgba(74, 16, 16, 0.24);
+      background: linear-gradient(155deg, var(--marble-base) 0%, var(--marble-tint) 100%);
       cursor: pointer;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
         opacity 0.85s ease;
@@ -1026,7 +1039,7 @@
       font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
-      color: var(--gold);
+      color: var(--gold-text);
       margin-bottom: 10px;
     }
 
@@ -1058,7 +1071,7 @@
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--gold);
+      color: var(--gold-text);
     }
 
     .welcome-lunch-row {
@@ -1073,7 +1086,7 @@
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--gold);
+      color: var(--gold-text);
       display: block;
     }
 
@@ -1188,7 +1201,7 @@
     /* ============ SECTION 5: VENUE & GOOGLE MAP ============ */
     .venue-address {
       font-size: 0.88rem;
-      color: var(--gold);
+      color: var(--gold-text);
       margin-bottom: 14px;
     }
 
@@ -1216,7 +1229,7 @@
       margin-top: 12px;
       padding: 8px 18px;
       border-radius: 999px;
-      color: var(--gold);
+      color: var(--gold-text);
       font-size: 0.88rem;
       font-weight: 600;
       text-decoration: none;
@@ -1243,7 +1256,7 @@
       align-items: center;
       text-align: left;
       gap: 14px;
-      background: rgba(255, 255, 255, 0.74);
+      background: rgba(255, 244, 224, 0.74);
       border: 1px solid var(--border-gold);
       border-radius: 12px;
       padding: 12px 14px;
@@ -1274,12 +1287,12 @@
 
     /* ============ SECTION 8: RSVP & GUESTBOOK ============ */
     .rsvp-card {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 244, 224, 0.82);
       border: 1px solid var(--border-gold);
       border-radius: 16px;
       padding: 22px 18px;
       text-align: left;
-      box-shadow: 0 10px 26px rgba(74, 12, 21, 0.06);
+      box-shadow: 0 10px 26px rgba(74, 16, 16, 0.06);
     }
 
     .form-group {
@@ -1299,11 +1312,11 @@
     .form-group textarea {
       width: 100%;
       padding: 10px 12px;
-      border: 1px solid rgba(184, 139, 74, 0.45);
+      border: 1px solid var(--border-gold);
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.88rem;
-      background: #fffdfb;
+      background: var(--marble-base);
       color: var(--text-main);
     }
 
@@ -1326,8 +1339,8 @@
       justify-content: center;
       padding: 9px;
       border-radius: 10px;
-      border: 1px solid rgba(184, 139, 74, 0.45);
-      background: #fffdfb;
+      border: 1px solid var(--border-gold);
+      background: var(--marble-base);
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-muted);
@@ -1349,12 +1362,12 @@
       padding: 12px 20px;
       border-radius: 999px;
       background: var(--primary);
-      color: #fff;
+      color: var(--marble-base);
       border: none;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(107, 20, 32, 0.25);
+      box-shadow: 0 6px 18px rgba(139, 0, 0, 0.25);
       transition: background 0.2s ease;
     }
 
@@ -1396,7 +1409,7 @@
     }
 
     .wish-tag {
-      color: var(--gold);
+      color: var(--gold-text);
       font-weight: 600;
     }
 
@@ -1681,7 +1694,7 @@
       border: 1.5px solid var(--border-gold);
       border-radius: 20px;
       padding: 32px 26px;
-      box-shadow: 0 24px 70px rgba(74, 12, 21, 0.3);
+      box-shadow: 0 24px 70px rgba(74, 16, 16, 0.3);
       color: var(--text-main);
       text-align: center;
       animation: sharePop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1711,7 +1724,7 @@
       height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border-gold);
-      background: #fffdfb;
+      background: var(--marble-base);
       color: var(--primary);
       font-size: 1.5rem;
       line-height: 1;
@@ -1736,26 +1749,26 @@
     #shareGuestName {
       width: 100%;
       padding: 11px 14px;
-      border: 1px solid rgba(184, 139, 74, 0.45);
+      border: 1px solid var(--border-gold);
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.95rem;
-      background: #fffdfb;
+      background: var(--marble-base);
       color: var(--text-main);
     }
     #shareGuestName:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(107, 20, 32, 0.1);
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
     }
     #shareGuestTitle {
       width: 100%;
       padding: 11px 14px;
-      border: 1px solid rgba(184, 139, 74, 0.45);
+      border: 1px solid var(--border-gold);
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.95rem;
-      background: #fffdfb;
+      background: var(--marble-base);
       color: var(--text-main);
       appearance: none;
       cursor: pointer;
@@ -1763,7 +1776,7 @@
     #shareGuestTitle:focus {
       outline: none;
       border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(107, 20, 32, 0.1);
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
     }
     .share-hint {
       font-size: 0.72rem;
@@ -1813,16 +1826,16 @@
     .share-btn:active { transform: scale(0.985); }
     .share-btn-wa {
       background: var(--gold);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(184, 139, 74, 0.3);
+      color: var(--primary-dark);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
     }
-    .share-btn-wa:hover { background: #c1a46d; }
+    .share-btn-wa:hover { background: var(--gold-light); }
     .share-btn-download {
       background: var(--gold);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(184, 139, 74, 0.3);
+      color: var(--primary-dark);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
     }
-    .share-btn-download:hover { background: #c1a46d; }
+    .share-btn-download:hover { background: var(--gold-light); }
 
     /* Share button on invitation hero */
     .hero-share-wrap {
@@ -1837,7 +1850,7 @@
       padding: 10px 28px;
       border-radius: 999px;
       border: 1.5px solid var(--border-gold);
-      background: #fffdfb;
+      background: var(--marble-base);
       color: var(--primary);
       font-family: 'Libre Baskerville', serif;
       font-size: 0.88rem;
@@ -1847,7 +1860,7 @@
     }
     .hero-share-btn:hover {
       background: var(--primary);
-      color: #fff;
+      color: var(--marble-base);
       border-color: var(--primary);
       transform: translateY(-1px);
     }
@@ -1869,21 +1882,21 @@
       padding: 12px 30px;
       border-radius: 999px;
       background: var(--gold);
-      color: #fff;
+      color: var(--primary-dark);
       border: 2px solid var(--gold);
       font-family: 'Libre Baskerville', serif;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 24px rgba(184, 139, 74, 0.4);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
     }
     .hero-download-btn:hover {
-      background: #c1a46d;
-      color: #fff;
-      border-color: #c1a46d;
+      background: var(--gold-light);
+      color: var(--primary-dark);
+      border-color: var(--gold-light);
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(184, 139, 74, 0.5);
+      box-shadow: 0 12px 28px rgba(212, 175, 55, 0.5);
     }
 
     /* Print view for personalized card download */
@@ -1898,45 +1911,14 @@
 
 <body class="locked">
 
-  <!-- AMBIENT FALLING 6-PETAL FLOWERS -->
   <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
 
   <!-- ENVELOPE OPENING OVERLAY (Marble-Light-Green structure with Maroon + Gold palette) -->
   <div class="envelope-overlay" id="envelopeOverlay">
     <div class="envelope-shell">
-      <div class="wax-seal-badge" id="waxSealTrigger" title="Open Invitation">
-        <svg viewBox="0 0 24 24">
-          <path
-            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
-        </svg>
-      </div>
+      <img class="envelope-card-frame" src="open_bg.png" alt="" aria-hidden="true" />
 
       <div class="envelope-card">
-        <!-- SVG Marble Veining -->
-        <svg class="marble-veins" viewBox="0 0 400 320" preserveAspectRatio="none">
-          <path d="M-10,60 Q90,45 160,110 T340,90 T420,140" fill="none" stroke="#b88b4a" stroke-width="1.2"
-            opacity="0.6" />
-          <path d="M30,280 Q130,210 220,240 T410,180" fill="none" stroke="#6b1420" stroke-width="0.9" opacity="0.35" />
-          <path d="M-20,170 Q110,190 190,120 T380,260" fill="none" stroke="#c1a46d" stroke-width="1" opacity="0.5" />
-        </svg>
-
-        <!-- Triangular Envelope Flap -->
-        <svg class="envelope-flap" viewBox="0 0 400 76" preserveAspectRatio="none">
-          <polygon points="0,0 400,0 200,72" fill="rgba(184, 139, 74, 0.08)" />
-          <polyline points="0,0 200,72 400,0" fill="none" stroke="rgba(184, 139, 74, 0.45)" stroke-width="1.3" />
-        </svg>
-
-        <!-- Gold-Trimmed Crystal/Marble Corner Accents -->
-        <svg class="env-corner-deco env-corner-tl" viewBox="0 0 160 140" fill="none">
-          <polygon points="10,15 95,5 120,55 45,95 5,55" fill="#f2e6d8" stroke="#b88b4a" stroke-width="1.5" />
-          <polygon points="22,22 88,16 105,52 48,80" fill="#ffffff" opacity="0.65" />
-          <path d="M40,92 Q70,115 110,108" stroke="#6b1420" stroke-width="1.2" opacity="0.5" />
-        </svg>
-        <svg class="env-corner-deco env-corner-br" viewBox="0 0 160 140" fill="none">
-          <polygon points="45,45 135,25 155,95 95,130 30,105" fill="#ebd9c5" stroke="#b88b4a" stroke-width="1.5" />
-          <polygon points="58,54 125,40 138,88 92,114" fill="#6b1420" opacity="0.12" />
-        </svg>
-
         <div class="env-content">
           <div class="env-guest-pill" id="envGuestPill"></div>
 
@@ -1979,68 +1961,27 @@
 
   <!-- MAIN INVITATION PAGE -->
   <main class="page-shell">
-    <!-- Continuous Rich Marble Texture & Gold Veining Layer -->
+    <!-- Segmented invitation background with flowing wave accents -->
     <div class="marble-bg-layer" aria-hidden="true">
+      <img class="card-bg-segment" src="card_bg_1.jpg" alt="" />
+      <div class="card-bg-middle"></div>
+      <img class="card-bg-segment" src="card_bg_3.jpg" alt="" />
       <svg class="marble-bg-svg" viewBox="0 0 480 2600" preserveAspectRatio="none">
-        <!-- Branching gold & burgundy Calacatta marble veins -->
-        <path d="M-20,160 C90,120 180,240 310,190 C380,165 440,210 500,185" fill="none" stroke="#b88b4a"
+        <path d="M-20,160 C90,120 180,240 310,190 C380,165 440,210 500,185" fill="none" stroke="#6b1420"
           stroke-width="1.4" />
-        <path d="M180,195 C235,235 280,265 360,295" fill="none" stroke="#b88b4a" stroke-width="0.8" opacity="0.65" />
         <path d="M-10,480 C150,550 260,410 495,495" fill="none" stroke="#6b1420" stroke-width="1" opacity="0.45" />
-        <path d="M120,492 C190,455 245,425 320,395" fill="none" stroke="#b88b4a" stroke-width="0.8" opacity="0.55" />
-        <path d="M-20,820 C120,760 280,910 500,835" fill="none" stroke="#b88b4a" stroke-width="1.3" />
-        <path d="M260,842 C310,890 365,930 440,955" fill="none" stroke="#6b1420" stroke-width="0.7" opacity="0.35" />
+        <path d="M-20,820 C120,760 280,910 500,835" fill="none" stroke="#6b1420" stroke-width="1.3" />
         <path d="M-15,1210 C155,1280 275,1140 500,1215" fill="none" stroke="#6b1420" stroke-width="0.95"
           opacity="0.4" />
-        <path d="M-20,1590 C130,1510 310,1680 500,1595" fill="none" stroke="#b88b4a" stroke-width="1.3" />
-        <path d="M110,1575 C175,1630 240,1665 315,1685" fill="none" stroke="#b88b4a" stroke-width="0.75"
-          opacity="0.6" />
+        <path d="M-20,1590 C130,1510 310,1680 500,1595" fill="none" stroke="#6b1420" stroke-width="1.3" />
         <path d="M-10,1980 C165,2060 295,1910 500,1990" fill="none" stroke="#6b1420" stroke-width="0.9"
           opacity="0.38" />
-        <path d="M-20,2360 C140,2290 320,2450 500,2370" fill="none" stroke="#b88b4a" stroke-width="1.3" />
-        <!-- Soft gold dust accents -->
-        <circle cx="72" cy="310" r="2.2" fill="#b88b4a" opacity="0.55" />
-        <circle cx="410" cy="670" r="2.5" fill="#b88b4a" opacity="0.5" />
-        <circle cx="58" cy="1080" r="2" fill="#6b1420" opacity="0.35" />
-        <circle cx="425" cy="1420" r="2.4" fill="#b88b4a" opacity="0.5" />
-        <circle cx="84" cy="1840" r="2.2" fill="#b88b4a" opacity="0.55" />
-        <circle cx="395" cy="2210" r="2.5" fill="#6b1420" opacity="0.35" />
+        <path d="M-20,2360 C140,2290 320,2450 500,2370" fill="none" stroke="#6b1420" stroke-width="1.3" />
       </svg>
     </div>
 
     <!-- SECTION 1: HERO POSTER ("SAVE THE DATE" + TILTED FRAMES) -->
     <section class="hero-poster" id="home">
-      <!-- Gold-Trimmed Marble & Botanical Corner Decorations -->
-      <svg class="hero-deco" style="left:-14%;top:-6%;width:50%" viewBox="0 0 220 200" fill="none">
-        <polygon points="15,10 140,5 170,95 65,155 5,90" fill="#efe2d2" stroke="#b88b4a" stroke-width="1.8"
-          opacity="0.92" />
-        <polygon points="35,28 128,22 148,90 72,135" fill="#ffffff" opacity="0.6" />
-        <polygon points="95,125 142,108 158,152 112,168" fill="#ebd6bf" stroke="#b88b4a" stroke-width="1.2"
-          opacity="0.85" />
-        <circle cx="164" cy="122" r="7" fill="#e7d1a7" stroke="#b88b4a" stroke-width="1" />
-      </svg>
-
-      <svg class="hero-deco" style="right:-15%;top:-7%;width:50%" viewBox="0 0 220 200" fill="none">
-        <path d="M195,8 C165,34 142,68 122,110" stroke="#b88b4a" stroke-width="1.4" />
-        <ellipse cx="160" cy="36" rx="18" ry="8" transform="rotate(-35 160 36)" fill="#6b1420" opacity="0.22" />
-        <ellipse cx="140" cy="64" rx="16" ry="7" transform="rotate(-48 140 64)" fill="#b88b4a" opacity="0.32" />
-        <ellipse cx="176" cy="62" rx="15" ry="6" transform="rotate(-18 176 62)" fill="#6b1420" opacity="0.18" />
-        <circle cx="122" cy="110" r="4.5" fill="#b88b4a" />
-      </svg>
-
-      <svg class="hero-deco" style="left:-10%;bottom:4%;width:38%" viewBox="0 0 160 160" fill="none">
-        <polygon points="5,45 95,20 120,105 35,145" fill="#f3e7d9" stroke="#b88b4a" stroke-width="1.6" opacity="0.88" />
-        <circle cx="118" cy="116" r="10" fill="#fbf7f2" stroke="#b88b4a" stroke-width="1.2" />
-        <circle cx="132" cy="96" r="5" fill="#e7d1a7" stroke="#b88b4a" stroke-width="1" />
-      </svg>
-
-      <svg class="hero-deco" style="right:-10%;bottom:2%;width:44%" viewBox="0 0 180 160" fill="none">
-        <polygon points="40,35 165,15 175,130 65,150 15,95" fill="#ebd8c3" stroke="#b88b4a" stroke-width="1.6"
-          opacity="0.9" />
-        <polygon points="58,52 145,35 154,115 74,132" fill="#6b1420" opacity="0.11" />
-        <path d="M22,120 Q46,96 74,104" stroke="#b88b4a" stroke-width="1.2" opacity="0.7" />
-      </svg>
-
       <p class="save-the-date">SAVE THE DATE</p>
       <p class="hero-subtitle-tag">The Homecoming Celebration of Mithila &amp; Dewmini</p>
       <div class="hero-guest-banner" id="heroGuestBanner"></div>
@@ -2143,10 +2084,6 @@
 
     <!-- SECTION 3: 3D COVERFLOW PHOTO GALLERY (Exact ChungDoi Marble-Light-Green Carousel!) -->
     <section class="cd-section reveal" id="gallery">
-      <svg class="section-deco-edge" style="right:-22px;top:6px;width:115px" viewBox="0 0 120 120" fill="none">
-        <polygon points="35,12 108,28 96,95 25,82" fill="#f2e4d3" stroke="#b88b4a" stroke-width="1.3" opacity="0.72" />
-        <circle cx="24" cy="88" r="5" fill="#e7d1a7" stroke="#b88b4a" stroke-width="1" />
-      </svg>
       <div class="section-ornament"><span></span><em
           style="font-style:normal;color:var(--gold);font-size:0.85rem;">❦</em><span></span></div>
       <h2 class="cd-heading">Photo Gallery</h2>
@@ -2221,11 +2158,6 @@
 
     <!-- SECTION 4: RECEPTION INFO, COUNTDOWN & MINI CALENDAR -->
     <section class="cd-section reveal" id="reception">
-      <svg class="section-deco-edge" style="left:-26px;top:16px;width:120px" viewBox="0 0 120 120" fill="none">
-        <path d="M12,18 C42,40 60,72 78,108" stroke="#b88b4a" stroke-width="1.3" />
-        <ellipse cx="40" cy="48" rx="14" ry="6" transform="rotate(34 40 48)" fill="#6b1420" opacity="0.17" />
-        <ellipse cx="58" cy="76" rx="12" ry="5" transform="rotate(46 58 76)" fill="#b88b4a" opacity="0.28" />
-      </svg>
       <div class="section-ornament"><span></span><em
           style="font-style:normal;color:var(--gold);font-size:0.85rem;">❦</em><span></span></div>
       <h2 class="cd-heading">Reception Info</h2>
@@ -2347,9 +2279,6 @@
 
     <!-- SECTION 5: VENUE & GOOGLE MAP -->
     <section class="cd-section reveal" id="venue">
-      <svg class="section-deco-edge" style="right:-22px;top:12px;width:115px" viewBox="0 0 120 120" fill="none">
-        <polygon points="32,18 106,10 112,84 44,98" fill="#efe2d2" stroke="#b88b4a" stroke-width="1.3" opacity="0.72" />
-      </svg>
       <div class="section-ornament"><span></span><em
           style="font-style:normal;color:var(--gold);font-size:0.85rem;">❦</em><span></span></div>
       <h2 class="cd-heading">Homecoming Venue</h2>
@@ -2374,17 +2303,6 @@
 
     <!-- SECTION 6: HOMECOMING DAY SCHEDULE -->
     <section class="cd-section reveal" id="schedule">
-      <!-- Subtle marble & botanical edge accents -->
-      <svg class="section-deco-edge" style="left:-26px;top:12px;width:120px" viewBox="0 0 120 120" fill="none">
-        <polygon points="10,20 80,10 95,70 30,95" fill="#efe2d2" stroke="#b88b4a" stroke-width="1.3" opacity="0.7" />
-        <circle cx="94" cy="78" r="5" fill="#e7d1a7" stroke="#b88b4a" stroke-width="1" />
-      </svg>
-      <svg class="section-deco-edge" style="right:-24px;bottom:8px;width:125px" viewBox="0 0 125 125" fill="none">
-        <path d="M110,15 C80,40 60,72 40,108" stroke="#b88b4a" stroke-width="1.3" />
-        <ellipse cx="82" cy="44" rx="14" ry="6" transform="rotate(-35 82 44)" fill="#6b1420" opacity="0.18" />
-        <ellipse cx="64" cy="74" rx="13" ry="5.5" transform="rotate(-48 64 74)" fill="#b88b4a" opacity="0.28" />
-      </svg>
-
       <div class="section-ornament"><span></span><em
           style="font-style:normal;color:var(--gold);font-size:0.85rem;">❦</em><span></span></div>
       <h2 class="cd-heading">Homecoming Schedule</h2>
@@ -2424,10 +2342,6 @@
 
     <!-- SECTION 7: RSVP & GUESTBOOK -->
     <section class="cd-section reveal" id="rsvp">
-      <svg class="section-deco-edge" style="left:-24px;bottom:24px;width:120px" viewBox="0 0 120 120" fill="none">
-        <polygon points="10,30 84,18 96,86 24,104" fill="#efe2d2" stroke="#b88b4a" stroke-width="1.3" opacity="0.72" />
-        <circle cx="96" cy="88" r="5" fill="#e7d1a7" stroke="#b88b4a" stroke-width="1" />
-      </svg>
       <div class="section-ornament"><span></span><em
           style="font-style:normal;color:var(--gold);font-size:0.85rem;">❦</em><span></span></div>
       <h2 class="cd-heading">RSVP &amp; Guestbook</h2>
@@ -2609,13 +2523,13 @@
   </section>
 
   <script>
-    // 1. Ambient Falling 6-Petal Flowers (ChungDoi style)
+    // 1. Ambient Falling 6-Petal Flowers
     (function spawnAmbientFlowers() {
       const layer = document.getElementById("ambientLayer");
-      const colors = ["#e7d1a7", "#f2e5d3", "#b88b4a", "#6b1420"];
+      const colors = ["#D4AF37", "#FFF4E0", "#8A6816", "#8B0000"];
       const flowerSvg = '<svg viewBox="0 0 24 24" fill="currentColor" width="1em" height="1em"><g><ellipse cx="12" cy="5" rx="2.2" ry="4.5"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(60 12 12)"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(120 12 12)"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(180 12 12)"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(240 12 12)"></ellipse><ellipse cx="12" cy="5" rx="2.2" ry="4.5" transform="rotate(300 12 12)"></ellipse></g><circle cx="12" cy="12" r="1.8" fill-opacity="0.45"></circle></svg>';
 
-      for (let i = 0; i < 16; i++) {
+      for (let i = 0; i < 8; i++) {
         const el = document.createElement("div");
         el.className = "ambient-flower";
         el.innerHTML = flowerSvg;
@@ -2636,25 +2550,35 @@
 
     // 2. Personalized Guest Support (?g=encoded, ?guest=Name, ?to=Name) & Link Creator (?create=1)
     function encodeGuestToken(name) {
-      try {
-        const bytes = new TextEncoder().encode(name);
-        let bin = "";
-        bytes.forEach((b) => { bin += String.fromCharCode(b); });
-        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-      } catch (_) {
-        return encodeURIComponent(name);
-      }
+      const binary = encodeURIComponent(name).replace(/%([0-9A-F]{2})/gi, (_, hex) =>
+        String.fromCharCode(parseInt(hex, 16))
+      );
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
     }
 
     function decodeGuestToken(token) {
+      const decodeLegacyToken = () => {
+        try {
+          return decodeURIComponent(token);
+        } catch (_) {
+          return "";
+        }
+      };
+
+      if (/%[0-9a-f]{2}/i.test(token)) return decodeLegacyToken();
+
       try {
         let b64 = token.replace(/-/g, "+").replace(/_/g, "/");
         while (b64.length % 4) b64 += "=";
         const bin = atob(b64);
-        const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-        return new TextDecoder().decode(bytes);
+        let encodedUtf8 = "";
+        for (let i = 0; i < bin.length; i++) {
+          encodedUtf8 += `%${("0" + bin.charCodeAt(i).toString(16)).slice(-2)}`;
+        }
+        const decoded = decodeURIComponent(encodedUtf8);
+        return /[\u0000-\u001f\u007f]/.test(decoded) ? (decodeLegacyToken() || token) : decoded;
       } catch (_) {
-        return "";
+        return decodeLegacyToken();
       }
     }
 
@@ -2777,7 +2701,8 @@
       });
     }
 
-    const rawGuest = params.get("g") ? decodeGuestToken(params.get("g")) : (params.get("guest") || params.get("to"));
+    const rawGuest = (params.get("g") ? decodeGuestToken(params.get("g")) : "") ||
+      params.get("guest") || params.get("to") || "";
     if (rawGuest && rawGuest.trim()) {
       const cleanName = rawGuest.trim();
       const envPill = document.getElementById("envGuestPill");
@@ -2957,7 +2882,6 @@
     }
 
     document.getElementById("openInviteBtn").addEventListener("click", openEnvelope);
-    document.getElementById("waxSealTrigger").addEventListener("click", openEnvelope);
 
     // 5. Scroll-Reveal Observer
     const revealObs = new IntersectionObserver((entries) => {
@@ -3072,7 +2996,7 @@
       const distance = weddingDate - Date.now();
       if (distance < 0) {
         document.getElementById("countdown").innerHTML =
-          "<p style='font-weight: 700; color: #6b1420; padding: 10px;'>Today is the Big Day! 🎉</p>";
+          "<p style='font-weight: 700; color: #8B0000; padding: 10px;'>Today is the Big Day! 🎉</p>";
         return;
       }
       const days = Math.floor(distance / (1000 * 60 * 60 * 24));
@@ -3202,9 +3126,12 @@
         sessionStorage.setItem("md_guest_name", clean);
       }
 
-      // Restore previously entered name (session)
+      // Prefer the name in this link over a name saved from an earlier invitation.
       const saved = sessionStorage.getItem("md_guest_name");
-      if (saved) {
+      if (rawGuest && rawGuest.trim()) {
+        nameInput.value = rawGuest.trim();
+        applyGuestName(rawGuest.trim());
+      } else if (saved) {
         nameInput.value = saved;
         applyGuestName(saved);
       }
@@ -3239,7 +3166,7 @@
       }
 
       // Auto-open name input when the shared link is opened (unless a guest name is already in the URL)
-      const hasGuestParam = params.get("g") || params.get("guest") || params.get("to");
+      const hasGuestParam = Boolean(rawGuest && rawGuest.trim());
       if (!hasGuestParam) {
         openModal();
       }
@@ -3316,8 +3243,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
-    background: #fbf7f2;
-    color: #2d1e20;
+    background: #FFF4E0;
+    color: #4A1010;
     line-height: 1.6;
     padding: 0;
     display: flex;
@@ -3328,11 +3255,11 @@
   .card {
     max-width: 640px;
     width: 100%;
-    background: #fff;
-    border: 3px solid #b88b4a;
+    background: #FFF4E0;
+    border: 3px solid #8B0000;
     border-radius: 24px;
     padding: 60px 40px;
-    box-shadow: 0 30px 80px rgba(74,12,21,0.25);
+    box-shadow: 0 30px 80px rgba(74,16,16,0.25);
     text-align: center;
     position: relative;
     overflow: hidden;
@@ -3344,7 +3271,7 @@
     left: -20px;
     right: -20px;
     bottom: -20px;
-    border: 2px dashed rgba(184,139,74,0.35);
+    border: 2px dashed rgba(139,0,0,0.24);
     border-radius: 28px;
     pointer-events: none;
     z-index: 0;
@@ -3354,7 +3281,9 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    background-image: url("pdf_bg.jpg");
+    background-image:
+      linear-gradient(rgba(139, 0, 0, 0.18), rgba(139, 0, 0, 0.18)),
+      url("pdf_bg.jpg");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -3369,10 +3298,10 @@
     font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', cursive;
     font-style: italic;
     font-weight: 400;
-    color: #b88b4a;
+    color: #4A1010;
     font-size: 2.6rem;
     letter-spacing: 0.03em;
-    text-shadow: 0 2px 4px rgba(107, 20, 32, 0.15);
+    text-shadow: 0 2px 4px rgba(74, 16, 16, 0.15);
     position: relative;
     z-index: 2;
   }
@@ -3380,11 +3309,11 @@
     font-family: 'Beau Rivage', 'Viaoda Libre', 'EB Garamond', cursive;
     font-style: italic;
     font-weight: 400;
-    color: #b88b4a;
+    color: #8B0000;
     font-size: 1.3rem;
     letter-spacing: 0.04em;
     margin: 8px 0 30px 0;
-    text-shadow: 0 1px 3px rgba(107, 20, 32, 0.15);
+    text-shadow: 0 1px 3px rgba(74, 16, 16, 0.15);
     position: relative;
     z-index: 2;
   }
@@ -3398,14 +3327,14 @@
     position: relative;
     z-index: 2;
   }
-  .divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #b88b4a, transparent); }
-  .divider em { color: #b88b4a; font-style: normal; font-size: 1rem; opacity: 0.9; }
+  .divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #8B0000, transparent); }
+  .divider em { color: #8B0000; font-style: normal; font-size: 1rem; opacity: 0.9; }
   .save-date {
     font-family: 'Libre Baskerville','Times New Roman',serif;
     font-size: 1.1rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: #b88b4a;
+    color: #8B0000;
     font-weight: 700;
     margin-bottom: 10px;
     position: relative;
@@ -3413,17 +3342,17 @@
   }
   h1 {
     font-family: 'Viaoda Libre','EB Garamond',serif;
-    color: #6b1420;
+    color: #8B0000;
     font-size: clamp(2.2rem, 8vw, 3.4rem);
     line-height: 1.1;
     margin-bottom: 16px;
     position: relative;
     z-index: 2;
   }
-  .amp { font-family: 'Libre Baskerville','Times New Roman',serif; color:#b88b4a; font-size: 1.3rem; margin: 2px 0; }
+  .amp { font-family: 'Libre Baskerville','Times New Roman',serif; color:#D4AF37; font-size: 1.3rem; margin: 2px 0; }
   .date {
     font-family:'Libre Baskerville','EB Garamond',serif;
-    color: rgba(107,20,32,0.85);
+    color: rgba(139,0,0,0.85);
     font-size: 1.15rem;
     margin-bottom: 14px;
     position: relative;
@@ -3433,14 +3362,14 @@
     font-family:'Libre Baskerville',serif;
     font-style: italic;
     font-size: 1rem;
-    color: #7a5c5f;
+    color: #A52A2A;
     margin-bottom: 24px;
     position: relative;
     z-index: 2;
   }
   .couple {
     font-family:'Viaoda Libre','EB Garamond',serif;
-    color: #6b1420;
+    color: #8B0000;
     font-size: 2.4rem;
     line-height: 1;
     margin-bottom: 10px;
@@ -3460,24 +3389,24 @@
   .couple .amp {
     display: block;
     font-family:'Beau Rivage',cursive;
-    color: #b88b4a;
+    color: #D4AF37;
     font-size: 3rem;
     line-height: 0.85;
     margin: 0;
     padding: 0;
   }
-  .venue { font-family:'Libre Baskerville','EB Garamond',serif; color:#b88b4a; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom: 6px; position: relative; z-index: 2; }
-  .when { font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; color:#6b1420; margin-top: 4px; position: relative; z-index: 2; }
+  .venue { font-family:'Libre Baskerville','EB Garamond',serif; color:#D4AF37; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom: 6px; position: relative; z-index: 2; }
+  .when { font-size:0.85rem; letter-spacing:0.1em; text-transform:uppercase; color:#8B0000; margin-top: 4px; position: relative; z-index: 2; }
   .bigdate {
-    display:flex; align-items:center; justify-content:center; gap:16px; padding: 18px 0 24px 0; color:#6b1420;
+    display:flex; align-items:center; justify-content:center; gap:16px; padding: 18px 0 24px 0; color:#8B0000;
   }
   .bigdate .num { font-size: 4rem; line-height: 1; font-weight:400; }
-  .bigdate .sep { width:1px; height:56px; background:#6b1420; opacity:0.55; }
+  .bigdate .sep { width:1px; height:56px; background:#8B0000; opacity:0.55; }
   .bigdate .right { display:flex; flex-direction:column; align-items:flex-start; text-transform:uppercase; font-size:1.1rem; letter-spacing:0.09em; line-height:1.4; }
   .footer-note {
     margin-top: 28px;
     font-size: 0.88rem;
-    color: #7a5c5f;
+    color: #A52A2A;
     font-family: 'Plus Jakarta Sans', sans-serif;
     position: relative;
     z-index: 2;
@@ -3492,9 +3421,9 @@
     margin: 30px auto 0;
     padding: 14px 24px;
     border-radius: 999px;
-    border: 2.5px solid #b88b4a;
-    background: #fff;
-    color: #b88b4a;
+    border: 2.5px solid #D4AF37;
+    background: #FFF4E0;
+    color: #4A1010;
     font-family: 'Libre Baskerville', serif;
     font-size: 1rem;
     font-weight: 600;
@@ -3505,15 +3434,15 @@
     z-index: 2;
   }
   .download-btn:hover {
-    background: #b88b4a;
-    color: #fff;
+    background: #D4AF37;
+    color: #4A1010;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(184,139,74,0.35);
+    box-shadow: 0 8px 20px rgba(212,175,55,0.35);
   }
   @media print {
-    body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; align-items: center; justify-content: center; min-height: 100vh; }
+    body { background: #FFF4E0; padding: 0; -webkit-print-color-adjust: exact; align-items: center; justify-content: center; min-height: 100vh; }
     .download-btn { display: none !important; }
-    .card { box-shadow: none; border: 3px solid #b88b4a; }
+    .card { box-shadow: none; border: 3px solid #8B0000; }
   }
   @media (max-width: 480px) {
     body { padding: 14px; display: block; }
