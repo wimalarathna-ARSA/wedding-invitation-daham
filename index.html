@@ -1285,7 +1285,7 @@
       margin-top: 2px;
     }
 
-    /* ============ SECTION 8: RSVP & GUESTBOOK ============ */
+    /* ============ SECTION 8: RSVP ============ */
     .rsvp-card {
       background: rgba(255, 244, 224, 0.82);
       border: 1px solid var(--border-gold);
@@ -1373,44 +1373,6 @@
 
     .rsvp-submit-btn:hover {
       background: var(--primary-dark);
-    }
-
-    .guestbook-box {
-      margin-top: 24px;
-      text-align: left;
-    }
-
-    .wish-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 230px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .wish-item {
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid var(--border-gold);
-      border-left: 3px solid var(--primary);
-      border-radius: 10px;
-      padding: 11px 13px;
-      color: var(--text-main);
-      font-size: 0.84rem;
-    }
-
-    .wish-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 3px;
-    }
-
-    .wish-tag {
-      color: var(--gold-text);
-      font-weight: 600;
     }
 
     .contact-row {
@@ -2340,12 +2302,12 @@
       </div>
     </section>
 
-    <!-- SECTION 7: RSVP & GUESTBOOK -->
+    <!-- SECTION 7: RSVP -->
     <section class="cd-section reveal" id="rsvp">
       <div class="section-ornament"><span></span><em
           style="font-style:normal;color:var(--gold);font-size:0.85rem;">❦</em><span></span></div>
-      <h2 class="cd-heading">RSVP &amp; Guestbook</h2>
-      <p class="cd-subheading">Please confirm your attendance &amp; leave a warm wish</p>
+      <h2 class="cd-heading">RSVP</h2>
+      <p class="cd-subheading">Please confirm your attendance</p>
 
       <form class="rsvp-card" id="rsvpForm">
         <div class="form-group">
@@ -2386,20 +2348,10 @@
           </div>
         </div>
 
-        <div class="form-group">
-          <label for="wish">Your Wish for the Couple</label>
-          <textarea id="wish" rows="3" placeholder="Write your heartfelt wish here..."></textarea>
-        </div>
-
         <button type="submit" class="rsvp-submit-btn">
           💬 Send RSVP via WhatsApp
         </button>
       </form>
-
-      <div class="guestbook-box">
-        <h3 class="cd-heading" style="font-size: 1.05rem; margin-bottom: 10px; text-align: left;">Guestbook Wishes</h3>
-        <div class="wish-list" id="wishList"></div>
-      </div>
 
       <div class="contact-row">
         <a href="tel:0715303991" class="contact-pill">
@@ -2430,6 +2382,7 @@
               <option value="Mr.">Mr.</option>
               <option value="Mrs.">Mrs.</option>
               <option value="Miss">Miss</option>
+              <option value="Ms.">Ms.</option>
               <option value="Family">Family</option>
             </select>
           </div>
@@ -2619,8 +2572,14 @@
       function buildWhatsAppInviteUrl(name, inviteUrl) {
         const msg =
           `Dear ${name},\n\n` +
-          `Together with our families, we joyfully invite you to celebrate the Homecoming of Mithila & Dewmini on Saturday, 23 January 2027 at Araliya Red, Nuwara Eliya.\n\n` +
-          `Open your personal invitation here:\n${inviteUrl}`;
+          `It's Homecoming Time! 💍✨🌸\n\n` +
+          `With hearts full of joy and love, we warmly invite you to celebrate the beautiful beginning of a new chapter in our lives at the Homecoming Celebration of *Mithila & Dewmini*. ❤️\n\n` +
+          `📅 *Saturday, 23 January 2027 | 10:00 AM - 4:00 PM*\n` +
+          `📍 *Araliya Red, Victoria Ballroom, Nuwara Eliya*\n\n` +
+          `💌 *Your Invitation:* ${inviteUrl}\n\n` +
+          `We would be truly delighted to have you join us and make this special day even more memorable. Kindly visit your personal invitation for all the details and share your RSVP at your earliest convenience. 🥂\n\n` +
+          `Let's celebrate love, happiness, and a beautiful forever together! 💕\n\n` +
+          `With love,\n*Mithila & Dewmini*`;
         return `https://wa.me/?text=${encodeURIComponent(msg)}`;
       }
 
@@ -3012,7 +2971,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // 9. RSVP Recipient Toggle + Guestbook Wishes + WhatsApp
+    // 9. RSVP Recipient Toggle + WhatsApp
     document.querySelectorAll(".recipient-option").forEach((option) => {
       option.addEventListener("click", () => {
         document.querySelectorAll(".recipient-option").forEach((o) => o.classList.remove("selected"));
@@ -3021,61 +2980,17 @@
       });
     });
 
-    const defaultWishes = [
-      { name: "Family & Friends", status: "Blessings", text: "Wishing Mithila & Dewmini a lifetime filled with love, laughter, and endless joy! ♥" },
-      { name: "Well-Wishers", status: "Blessings", text: "May your new chapter together be blessed with harmony, warmth, and cherished memories." }
-    ];
-
-    function renderWishes() {
-      const saved = JSON.parse(localStorage.getItem("md_wishes") || "null");
-      const wishes = Array.isArray(saved) && saved.length ? saved : defaultWishes;
-      const list = document.getElementById("wishList");
-      list.innerHTML = "";
-      wishes.forEach((w) => {
-        const card = document.createElement("div");
-        card.className = "wish-item";
-        card.innerHTML = `
-          <div class="wish-top">
-            <span></span>
-            <span class="wish-tag"></span>
-          </div>
-          <div class="wish-text"></div>
-        `;
-        card.querySelector(".wish-top span:first-child").textContent = w.name;
-        card.querySelector(".wish-tag").textContent = w.status;
-        card.querySelector(".wish-text").textContent = w.text;
-        list.appendChild(card);
-      });
-    }
-    renderWishes();
-
     document.getElementById("rsvpForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("guestName").value.trim();
       const attendance = document.getElementById("attendance").value;
       const count = document.getElementById("guestCount").value;
-      const wish = document.getElementById("wish").value.trim();
       const phoneNumber = document.querySelector('input[name="recipient"]:checked').value;
-
-      if (wish) {
-        const saved = JSON.parse(localStorage.getItem("md_wishes") || "null");
-        const wishes = Array.isArray(saved) && saved.length ? saved : [...defaultWishes];
-        wishes.unshift({
-          name,
-          status: attendance.includes("Accepts") ? "Attending" : "With Love",
-          text: wish
-        });
-        localStorage.setItem("md_wishes", JSON.stringify(wishes.slice(0, 25)));
-        renderWishes();
-      }
 
       let message = `*Homecoming RSVP - Mithila & Dewmini*\n\n`;
       message += `*Name:* ${name}\n`;
       message += `*Status:* ${attendance}\n`;
       message += `*Guests:* ${count}\n`;
-      if (wish) {
-        message += `*Wish:* ${wish}\n`;
-      }
 
       showToast("Opening WhatsApp to send RSVP...");
       const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
@@ -3203,10 +3118,14 @@
           const inviteUrl = `${base}?guest=${encodeURIComponent(full)}`;
           const msg =
             `Dear ${full},\n\n` +
-            `You're warmly invited to the Homecoming Celebration of Mithila & Dewmini!\n\n` +
-            `📅 Saturday, 23 January 2027 • 10:00 AM - 4:00 PM\n` +
-            `📍 Araliya Red, Victoria Ballroom, Nuwara Eliya\n\n` +
-            `Open your personal invitation:\n${inviteUrl}`;
+            `It's Homecoming Time! 💍✨🌸\n\n` +
+            `With hearts full of joy and love, we warmly invite you to celebrate the beautiful beginning of a new chapter in our lives at the Homecoming Celebration of *Mithila & Dewmini*. ❤️\n\n` +
+            `📅 *Saturday, 23 January 2027 | 10:00 AM - 4:00 PM*\n` +
+            `📍 *Araliya Red, Victoria Ballroom, Nuwara Eliya*\n\n` +
+            `💌 *Your Personal Invitation:* ${inviteUrl}\n\n` +
+            `We would be truly delighted to have you join us and make this special day even more memorable. Kindly visit your personal invitation for all the details and share your RSVP at your earliest convenience. 🥂🤍\n\n` +
+            `Let's celebrate love, happiness, and a beautiful forever together! 💕\n\n` +
+            `With love,\n*Mithila & Dewmini*`;
           window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
           closeModal();
           showToast("Opening WhatsApp...");
